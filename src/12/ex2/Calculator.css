@@ -1,0 +1,286 @@
+/* 전체 레이아웃 및 카드 디자인 */
+.calculator-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.calculator-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 24px;
+    padding: 36px 40px;
+    width: 320px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2d3748;
+    padding: 0 12px;
+}
+
+/* 온도 입력창 */
+.input-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 16px 0 28px;
+}
+
+.temp-input {
+    width: 140px;
+    padding: 12px 36px 12px 16px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    color: #1a202c;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.temp-input:focus {
+    border-color: #4299e1;
+    box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+}
+
+.unit {
+    position: absolute;
+    right: 14px;
+    font-weight: 600;
+    color: #718096;
+}
+
+/* 주전자 그래픽 컨테이너 */
+.kettle-wrapper {
+    position: relative;
+    width: 140px;
+    height: 150px;
+    margin: 20px auto 16px;
+}
+
+/* 주전자 뚜껑 */
+.kettle-lid {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 10px;
+    background: #4a5568;
+    border-radius: 6px 6px 0 0;
+    z-index: 3;
+    transition: transform 0.2s ease;
+}
+
+.kettle-lid::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 6px;
+    background: #2d3748;
+    border-radius: 4px 4px 0 0;
+}
+
+/* 주전자 손잡이 */
+.kettle-handle {
+    position: absolute;
+    top: 42px;
+    right: 8px;
+    width: 28px;
+    height: 65px;
+    border: 7px solid #4a5568;
+    border-left: none;
+    border-radius: 0 20px 20px 0;
+    z-index: 1;
+}
+
+/* 주전자 주둥이 */
+.kettle-spout {
+    position: absolute;
+    top: 50px;
+    left: 12px;
+    width: 24px;
+    height: 22px;
+    background: rgba(203, 213, 224, 0.7);
+    clip-path: polygon(0 0, 100% 20%, 100% 100%, 30% 70%);
+    z-index: 1;
+}
+
+/* 주전자 유리 본체 */
+.kettle-body {
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 105px;
+    background: rgba(237, 242, 247, 0.6);
+    border: 4px solid #cbd5e0;
+    border-radius: 24px 24px 32px 32px;
+    overflow: hidden;
+    z-index: 2;
+    box-shadow: inset 0 -6px 12px rgba(255, 255, 255, 0.8);
+}
+
+/* 내부 물 스타일 */
+.water {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    background: linear-gradient(180deg, #63b3ed 0%, #3182ce 100%);
+    transition: background 0.6s ease;
+}
+
+/* 수면 파동 효과 */
+.water::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -50%;
+    width: 200%;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 45%;
+    animation: wave 4s linear infinite;
+}
+
+/* 기포 (기본 숨김) */
+.bubble {
+    position: absolute;
+    bottom: 4px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+/* 수증기 (기본 숨김) */
+.steam-container {
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    width: 40px;
+    height: 50px;
+}
+
+.steam {
+    position: absolute;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    filter: blur(4px);
+    opacity: 0;
+}
+
+/* =========================================
+   🔥 끓는 상태 (100도 이상) 애니메이션
+   ========================================= */
+.kettle-status.boiling .water {
+    background: linear-gradient(180deg, #fc8181 0%, #e53e3e 100%);
+}
+
+.kettle-status.boiling .water::before {
+    animation: wave 1s linear infinite; /* 파동 속도 빨라짐 */
+}
+
+/* 주전자 본체 미세 진동 */
+.kettle-status.boiling .kettle-body {
+    border-color: #feb2b2;
+    animation: shake 0.3s ease-in-out infinite;
+}
+
+/* 뚜껑 들썩임 */
+.kettle-status.boiling .kettle-lid {
+    animation: lidBounce 0.4s ease-in-out infinite;
+}
+
+/* 기포 올라오는 애니메이션 */
+.kettle-status.boiling .bubble {
+    animation: riseBubble 1.2s ease-in infinite;
+}
+.b1 { left: 20%; width: 8px; height: 8px; animation-delay: 0s !important; }
+.b2 { left: 45%; width: 11px; height: 11px; animation-delay: 0.3s !important; }
+.b3 { left: 70%; width: 7px; height: 7px; animation-delay: 0.6s !important; }
+.b4 { left: 32%; width: 9px; height: 9px; animation-delay: 0.8s !important; }
+.b5 { left: 60%; width: 10px; height: 10px; animation-delay: 0.2s !important; }
+
+/* 수증기 피어오르는 애니메이션 */
+.kettle-status.boiling .steam {
+    animation: riseSteam 1.8s ease-out infinite;
+}
+.s1 { left: 6px; animation-delay: 0s !important; }
+.s2 { left: 16px; animation-delay: 0.6s !important; }
+.s3 { left: 10px; animation-delay: 1.2s !important; }
+
+/* 상태 텍스트 */
+.verdict-text {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 12px;
+    color: #3182ce;
+    transition: color 0.3s ease;
+}
+
+.kettle-status.boiling .verdict-text {
+    color: #e53e3e;
+}
+
+/* Keyframes 정의 */
+@keyframes wave {
+    0% { transform: translateX(0) rotate(0deg); }
+    100% { transform: translateX(25%) rotate(360deg); }
+}
+
+@keyframes riseBubble {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-60px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes riseSteam {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+    40% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-45px) translateX(-12px) scale(2.2);
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-51%) rotate(-1deg); }
+    75% { transform: translateX(-49%) rotate(1deg); }
+}
+
+@keyframes lidBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-3px) rotate(2deg); }
+}

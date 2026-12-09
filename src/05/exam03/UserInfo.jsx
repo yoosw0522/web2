@@ -1,7 +1,6 @@
 import React from "react";
 import Avatar from "./Avatar";
-import "./UserInfo.css";
-import "./UserInfoList.css";
+import "./UserInfo.css"
 
 function UserInfo(props){
     return(

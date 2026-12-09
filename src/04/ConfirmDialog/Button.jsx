@@ -1,12 +1,14 @@
 import React from "react";
-import "./Button.css";
+import "./Button.css"
 
 function Button(props) {
-    return (
+    return(
         <button className={`bg-${props.color}`}>
-            <b>{props.children}</b>
+            <b>
+                {props.children}
+            </b>
         </button>
-    );
+    )
 }
 
 export default Button;

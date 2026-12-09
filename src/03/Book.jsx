@@ -1,7 +1,7 @@
 import React from "react";
 import "./Book.css";
 
-function Book(props)    {
+function Book(props) {
     return(
         <div>
             <h1>{`이 책의 이름은 ${props.name}입니다.`}</h1>

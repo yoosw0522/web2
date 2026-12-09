@@ -1,217 +1,76 @@
-* {
-    box-sizing: border-box;
-}
-
+/* 화면 전체 배경 및 수직/수평 가운데 정렬 */
 body {
     margin: 0;
-}
-
-
-/* =========================
-   경기장 전체
-========================= */
-
-.stadium {
-    width: 100vw;
-    height: 100vh;
-
+    padding: 0;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background-image:
-            linear-gradient(
-                    rgba(0, 10, 30, 0.15),
-                    rgba(0, 10, 30, 0.15)
-            ),
-            url("./images/tottenham-stadium.png");
-
-    background-size: cover;
-    background-position: center;
-
-    font-family: Arial, Helvetica, sans-serif;
+    /* 이미지와 유사한 따뜻한 베이지색 배경 + 가운데가 살짝 밝은 그라데이션 */
+    background: radial-gradient(circle at center, #e3cdb9 0%, #c4a991 100%);
+    font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
 }
 
-
-/* =========================
-   메인 전광판
-========================= */
-
-.scoreboard {
-    width: 850px;
-
-    padding: 30px 55px 35px;
-
+/* 시계를 감싸는 둥근 박스 (뉴모피즘 & 글래스모피즘 혼합 효과) */
+.clock-container {
+    background-color: rgba(200, 175, 153, 0.3); /* 반투명한 베이지 톤 */
+    padding: 50px 80px;
+    border-radius: 40px; /* 이미지처럼 둥근 모서리 */
     text-align: center;
 
-    background:
-            linear-gradient(
-                    145deg,
-                    rgba(7, 25, 58, 0.96),
-                    rgba(1, 7, 20, 0.97)
-            );
-
-    border: 4px solid #e9f2ff;
-    border-radius: 25px;
-
+    /* 박스의 입체감을 위한 테두리와 그림자 */
+    border: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow:
-            0 0 0 8px #102d61,
-            0 0 0 11px rgba(255, 255, 255, 0.4),
-            0 0 40px #2d7fff,
-            0 35px 70px rgba(0, 0, 0, 0.8);
+            15px 15px 35px rgba(120, 90, 60, 0.2),  /* 우측 하단 어두운 그림자 */
+            -15px -15px 35px rgba(255, 255, 255, 0.5); /* 좌측 상단 밝은 그림자 */
 }
 
+/* h1과 h2 공통 빛나는 네온 + 3D 그림자 효과 */
+.clock-container h1,
+.clock-container h2 {
+    margin: 0;
+    color: #fff4d2; /* 밝은 노란색 텍스트 */
+    font-weight: 800;
 
-/* =========================
-   EPL / TOTTENHAM
-========================= */
-
-.top-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding-bottom: 18px;
-    margin-bottom: 25px;
-
-    border-bottom: 1px solid rgba(255,255,255,0.45);
-
-    color: white;
-
-    font-size: 16px;
-    font-weight: 900;
-
-    letter-spacing: 4px;
-}
-
-
-/* =========================
-   학과명
-========================= */
-
-.scoreboard h1 {
-    margin: 25px 0;
-
-    color: white;
-
-    font-size: 42px;
-    font-weight: 900;
-
-    letter-spacing: 5px;
-
+    /*
+      text-shadow를 여러 겹 겹쳐서 3D 빛 효과를 만듭니다.
+      1. 입체감을 위한 어두운 갈색 그림자
+      2. 글자 주변에 퍼지는 노란빛/주황빛 네온 효과
+    */
     text-shadow:
-            0 0 8px rgba(255,255,255,0.5),
-            0 0 25px rgba(50,130,255,0.5);
+            3px 5px 8px rgba(139, 90, 43, 0.7),
+            0 0 15px rgba(255, 215, 100, 0.8),
+            0 0 30px rgba(255, 170, 50, 0.6),
+            0 0 60px rgba(255, 120, 0, 0.4);
+
+    /* ⭐️ 추가: 크기가 변할 때 0.3초 동안 부드럽게 변하도록 설정 */
+    transition: transform 0.3s ease-in-out;
+
+    /* (선택) 텍스트가 자신의 크기만큼만 영역을 차지하여 자연스럽게 커지도록 블록을 인라인으로 변경 */
+    display: inline-block;
+    width: 100%;
 }
 
-
-/* =========================
-   CURRENT TIME
-========================= */
-
-.current-title {
-    margin: 25px 0 16px;
-
-    color: #ffd84d;
-
-    font-size: 18px;
-    font-weight: 900;
-
-    letter-spacing: 8px;
-
-    text-shadow:
-            0 0 7px #ffd84d,
-            0 0 18px rgba(255,205,50,0.7);
+/* 학과 이름 스타일 */
+.clock-container h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
 }
 
-
-/* =========================
-   실제 디지털 시계
-========================= */
-
-.digital-clock {
-    padding: 30px;
-
-    background:
-            radial-gradient(
-                    circle,
-                    #092d69,
-                    #010510 75%
-            );
-
-    border: 3px solid #5795e8;
-    border-radius: 15px;
-
-    color: #8ed2ff;
-
-    font-family:
-            "Courier New",
-            monospace;
-
-    font-size: 72px;
-    font-weight: 900;
-
-    letter-spacing: 5px;
-
-    text-shadow:
-            0 0 5px white,
-            0 0 10px #238cff,
-            0 0 25px #238cff,
-            0 0 40px #006eff;
-
-    box-shadow:
-            inset 0 0 35px black,
-            0 0 20px rgba(50,140,255,0.65);
+/* 시간 텍스트 스타일 (조금 더 크게) */
+.clock-container h2 {
+    font-size: 3rem;
+    letter-spacing: 3px;
 }
 
-
-/* =========================
-   현재 시각입니다
-========================= */
-
-.current-text {
-    width: 82%;
-
-    margin: 20px auto 0;
-    padding: 14px;
-
-    background:
-            linear-gradient(
-                    180deg,
-                    #ffffff,
-                    #d7e5ff
-            );
-
-    border: 2px solid #80b7ff;
-    border-radius: 9px;
-
-    color: #073782;
-
-    font-size: 21px;
-    font-weight: 900;
-
-    letter-spacing: 5px;
-
-    box-shadow:
-            0 0 15px rgba(80,160,255,0.9);
+/* 학과 이름에 마우스를 올렸을 때 (1.6배 확대) */
+.clock-container h1:hover {
+    transform: scale(1.6);
 }
 
-
-/* =========================
-   COME ON YOU SPURS
-========================= */
-
-.spurs-text {
-    margin-top: 30px;
-
-    color: white;
-
-    font-size: 15px;
-    font-weight: 900;
-
-    letter-spacing: 9px;
-
-    text-shadow:
-            0 0 10px #4d98ff,
-            0 0 20px #4d98ff;
+/* 시간에 마우스를 올렸을 때 (1.4배 확대 - 원래 크기가 크므로 조금만 덜 키움) */
+.clock-container h2:hover {
+    transform: scale(1.4);
 }

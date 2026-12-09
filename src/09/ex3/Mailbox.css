@@ -1,0 +1,77 @@
+/* 전체 화면 중앙 정렬 */
+.mailbox-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* 메일박스 카드 스타일 */
+.mailbox-card {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    transition: transform 0.3s ease;
+}
+
+.mailbox-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 제목 스타일 */
+.mailbox-title {
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+/* 알림 메시지 기본 스타일 */
+.mailbox-alert {
+    font-size: 1.1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* 읽지 않은 메시지가 있을 때 (주황/레드 톤) */
+.mailbox-alert.positive {
+    background-color: #fff5f5;
+    color: #e53e3e;
+    border: 1px solid #fed7d7;
+}
+
+/* 모든 메시지를 읽었을 때 (그린/블루 톤) */
+.mailbox-alert.empty {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+/* 강조 텍스트 */
+.highlight {
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 1.25rem;
+}
+
+/* 부드러운 등장 애니메이션 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

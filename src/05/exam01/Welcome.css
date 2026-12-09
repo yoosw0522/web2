@@ -1,29 +1,30 @@
-.welcome {
-    width: 700px;
-    margin: 5px auto;
-    padding: 20px;
+/* Welcome 컴포넌트의 기본 스타일 */
+.welcome-card {
+    /* 너비를 문서의 50%로 지정 */
+    width: 50%;
 
+    /* 부모 요소(WelcomeList) 안에서 가운데 정렬 */
+    margin: 10px auto;
+
+    /* 텍스트 정렬 및 여백 */
     text-align: center;
-    font-size: 16px;
-    font-weight: bold;
-
-    border-radius: 5px;
+    padding: 15px 0;
+    border-radius: 8px;
+    box-sizing: border-box;
 }
 
-/* 첫 번째 */
-.red {
-    background-color: #fde8e8;
-    color: #d9362b;
+/* 각 카드별로 다른 배경색 지정 */
+.welcome-card.bg-1 {
+    background-color: #ffeaea; /* 연한 빨강 */
+    color: #c92a2a;
 }
 
-/* 두 번째 */
-.green {
-    background-color: #e8f5e9;
-    color: #2e914b;
+.welcome-card.bg-2 {
+    background-color: #e8f5e9; /* 연한 초록 */
+    color: #2b8a3e;
 }
 
-/* 세 번째 */
-.blue {
-    background-color: #e3f2fd;
-    color: #2584c4;
+.welcome-card.bg-3 {
+    background-color: #e7f5ff; /* 연한 파랑 */
+    color: #1c7ed6;
 }

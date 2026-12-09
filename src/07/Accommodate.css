@@ -1,80 +1,101 @@
-/* 컨테이너 메인 스타일 */
+/* 전체 카드 컨테이너 */
 .accommodate-container {
-    max-width: 400px;
+    max-width: 360px;
     margin: 40px auto;
-    padding: 30px 24px;
+    padding: 28px 24px;
     background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    border: 1px solid #f0f0f0;
 }
 
-/* 수용인원 텍스트 */
-.accommodate-container p {
+/* 수용 인원 안내 텍스트 */
+.count-text {
     font-size: 1.25rem;
-    font-weight: 600;
-    color: #333333;
-    margin-bottom: 20px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 24px 0;
+    padding: 16px;
+    background-color: #f8fafc;
+    border-radius: 12px;
 }
 
-.accommodate-container p span {
-    font-size: 1.5rem;
-    color: #2563eb;
-}
-
-/* 버튼 그룹 및 버튼 스타일 */
+/* 버튼 그룹 레이아웃 */
 .button-group {
     display: flex;
-    justify-content: center;
     gap: 12px;
-    margin-bottom: 16px;
+    justify-content: center;
 }
 
+/* 공통 버튼 스타일 */
 .btn {
-    padding: 10px 18px;
+    flex: 1;
+    padding: 12px 16px;
     font-size: 0.95rem;
-    font-weight: 500;
-    color: #ffffff;
+    font-weight: 600;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: all 0.2s ease;
 }
 
-.btn:active {
-    transform: scale(0.98);
-}
-
+/* 입장 버튼 */
 .btn-enter {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.btn-enter:hover:not(:disabled) {
     background-color: #2563eb;
+    transform: translateY(-1px);
 }
 
-.btn-enter:hover {
-    background-color: #1d4ed8;
-}
-
-.btn-leave {
-    background-color: #6b7280;
-}
-
-.btn-leave:hover {
-    background-color: #4b5563;
-}
-
-.btn:disabled {
-    background-color: #d1d5db;
+/* 정원 초과 시 입장 버튼 비활성화 (disabled={isFull}) */
+.btn-enter:disabled {
+    background-color: #cbd5e1;
+    color: #64748b;
     cursor: not-allowed;
+    transform: none;
+}
+
+/* 퇴장 버튼 */
+.btn-exit {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.btn-exit:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 /* 정원 초과 경고 메시지 */
 .full-warning {
-    margin-top: 16px;
-    padding: 10px 12px;
+    margin: 20px 0 0 0;
+    padding: 12px;
     background-color: #fef2f2;
+    color: #dc2626;
     border: 1px solid #fecaca;
-    border-radius: 6px;
-    color: #dc2626 !important;
-    font-size: 0.9rem !important;
-    font-weight: 500;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

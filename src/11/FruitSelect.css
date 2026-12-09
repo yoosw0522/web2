@@ -1,0 +1,86 @@
+/* fruit-select.css */
+.fruit-select-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fff9e6;
+    font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Nanum Gothic', sans-serif;
+}
+
+.fruit-form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(255, 183, 197, 0.3);
+    border: 3px solid #ffdeeb;
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+}
+
+.fruit-label {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff6b8b;
+    cursor: pointer;
+}
+
+.fruit-label::before {
+    content: "🍒 🍊 🍇 🍉";
+    font-size: 24px;
+    margin-bottom: 4px;
+    letter-spacing: 4px;
+}
+
+.fruit-dropdown {
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2.5px solid #ffb7c5;
+    border-radius: 16px;
+    background-color: #fff0f3;
+    color: #4a4a4a;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ff6b8b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.fruit-dropdown:focus {
+    border-color: #ff6b8b;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 107, 139, 0.15);
+}
+
+.fruit-submit-btn {
+    background: linear-gradient(135deg, #ff7675, #ff9f43);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 118, 117, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.fruit-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 118, 117, 0.6);
+}
+
+.fruit-submit-btn:active {
+    transform: translateY(1px);
+}

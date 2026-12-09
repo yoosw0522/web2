@@ -1,6 +1,5 @@
 import React from "react";
 import Notification from "./Notification";
-import "./Notification.css";
 
 const reservedNotifications = [
     {
@@ -27,74 +26,50 @@ const reservedNotifications = [
 
 var timer;
 
-class NotificationList extends React.Component {
+class NotificationList extends React.Component{
+
     constructor(props) {
         super(props);
-
         this.state = {
             notifications: []
-        };
+        }
     }
 
     render() {
-        return (
-            <div className="notification-page">
-
-                <div className="background-circle circle1"></div>
-                <div className="background-circle circle2"></div>
-                <div className="background-circle circle3"></div>
-
-                <div className="notification-container">
-
-                    <div className="notification-header">
-                        <span className="date">OCT. 01 / NEW MONTH</span>
-                        <h1>HEY!<br />OCTOBER</h1>
-                        <p>5 little notes to kick off your month.</p>
-                    </div>
-
-                    <div className="notification-list">
-                        {
-                            this.state.notifications.map((notification) => {
-                                return (
-                                    <Notification
-                                        key={notification.id}
-                                        id={notification.id}
-                                        message={notification.message}
-                                    />
-                                );
-                            })
-                        }
-                    </div>
-
-                    <div className="notification-footer">
-                        <span>Have a beautiful day.</span>
-                    </div>
-
-                </div>
+        return(
+            <div>
+                {
+                    this.state.notifications.map((notification) =>{
+                        return <Notification
+                                    key={notification.id}
+                                    id={notification.id}
+                                    message={notification.message}/>
+                    })
+                }
             </div>
         );
     }
 
     componentDidMount() {
-        const { notifications } = this.state;
-
+        const {notifications} = this.state;
         timer = setInterval(() => {
-            if (notifications.length < reservedNotifications.length) {
+            if(notifications.length < reservedNotifications.length){
                 const index = notifications.length;
-
                 notifications.push(reservedNotifications[index]);
-
                 this.setState({
                     notifications: notifications
                 });
-            } else {
+            }else{
+                // this.setState({
+                //    notifications: []
+                // });
                 clearInterval(timer);
             }
         }, 3000);
     }
 
     componentWillUnmount() {
-        if (timer) {
+        if (timer){
             clearInterval(timer);
         }
     }

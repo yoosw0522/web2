@@ -1,0 +1,74 @@
+/* 전체 화면 중앙 정렬 및 배경 설정 (선택 사항) */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f3f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 카드 형태의 Fieldset 스타일 */
+fieldset {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    box-sizing: border-box;
+    margin: 20px auto;
+}
+
+/* 상단 안내 문구 (Legend) */
+legend {
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: -0.02em;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+/* 온도 입력창 (Input) */
+input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #1f2937;
+    background-color: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: all 0.2s ease-in-out;
+    text-align: right; /* 숫자를 입력하기 좋게 우측 정렬 */
+}
+
+/* 입력창 포커스 효과 */
+input[type="text"]:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* 결과 출력 메시지 (BoilingVerdict의 p 태그) */
+fieldset p {
+    margin-top: 20px;
+    margin-bottom: 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}

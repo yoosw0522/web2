@@ -1,18 +1,19 @@
 import React, {useRef} from "react";
 
-function TextInputWithFocusButton(props) {
-    const inputElemRef = useRef(null);
+function TextInputWithFocusButton() {
+    const inputElement = useRef(null);
 
     const onButtonClick = () => {
-        inputElemRef.current.focus();
+      inputElement.current.focus();
     };
 
-    return (
+    return(
         <div>
-            <input ref={inputElemRef} type={"text"} size={20}/>&nbsp;&nbsp;&nbsp;
+            <input ref={inputElement} type="text" size={20}/>&nbsp;&nbsp;&nbsp;
             <button onClick={onButtonClick}>Focus the input element</button>
         </div>
-    )
+    );
+
 }
 
 export default TextInputWithFocusButton;

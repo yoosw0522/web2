@@ -1,44 +1,32 @@
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useState} from "react";
 import useCounter from "./useCounter";
-import "./Accommodate.css"; // CSS 파일 import
+import "./Accommodate.css";
+
+const MAX_CAPACITY = 10;
 
 function Accommodate() {
-    const MAX_CAPACITY = 20;
-
-    const [count, increaseCount, decreaseCount] = useCounter(0, MAX_CAPACITY);
+    const [count, increaseCount, decreaseCount] = useCounter(0);
     const [isFull, setIsFull] = useState(false);
 
-    useEffect(() => {
-        console.log("======= useEffect 확인용 =======");
-        console.log("useEffect 실행됨: 컴포넌트가 마운트 될 때, 업데이트 될 때");
+    useEffect(()=>{
+        console.log("====== useEffect 확인용 ======");
+        console.log("useEffect 실행됨: 컴포넌트가 마운트될때, 업데이트될때");
         console.log(`isFull: ${isFull}`);
     });
 
     useEffect(() => {
         setIsFull(count >= MAX_CAPACITY);
-        console.log(`Current Count Value: ${count}`);
+        console.log(`Current count value: ${count}`);
     }, [count]);
 
-    return (
-        <div className="accommodate-container">
-            <p>현재 수용인원: <span>{count}</span> / {MAX_CAPACITY}</p>
-            <div className="button-group">
-                <button
-                    className="btn btn-enter"
-                    onClick={increaseCount}
-                    disabled={isFull}
-                >
-                    수용시설에 입장
-                </button>
-                <button
-                    className="btn btn-leave"
-                    onClick={decreaseCount}
-                    disabled={count === 0}
-                >
-                    수용시설에서 퇴장
-                </button>
+    return(
+        <div className={"accommodate-container"}>
+            <p className={"count-text"}>{`현재 총 ${count}명 수용중입니다.`}</p>
+            <div className={"button-group"}>
+                <button onClick={increaseCount} className={"btn btn-enter"} disabled={isFull}>수용시설에 입장</button> &nbsp;&nbsp;
+                <button onClick={decreaseCount} className={"btn btn-exit"}>수용시설에서 퇴장</button>
             </div>
-            {isFull && <p className="full-warning">수용시설에 정원이 가득 찼습니다.</p>}
+            {isFull && <p className={"full-warning"}>수용시설에 정원이 가득 찼습니다.</p>}
         </div>
     );
 }

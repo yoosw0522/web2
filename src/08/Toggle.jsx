@@ -1,23 +1,23 @@
 import React from "react";
 
-class Toggle extends React.Component {
+class Toggle extends React.Component{
     constructor(props) {
         super(props);
 
-        this.state = { isToggleOn: true };
+        this.state = {isToggle: true};
         this.handleClick = this.handleClick.bind(this);
     }
 
-    handleClick() {
+    handleClick(){
         this.setState(prevState => ({
             isToggleOn: !prevState.isToggleOn
         }));
     }
 
     render() {
-        return (
+        return(
             <button onClick={this.handleClick}>
-                {this.state.isToggleOn ? '켜짐' : '꺼짐'}
+                {this.state.isToggleOn?'켜짐':'꺼짐'}
             </button>
         );
     }
