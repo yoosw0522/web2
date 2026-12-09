@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import StockLogo from "../components/StockLogo.jsx";
 import { getStocks } from "../catalog.js";
 import { getTotals, priceText, signed, won } from "../investment.js";
 import { QuoteStamp } from "../components/StockCard.jsx";
@@ -98,7 +99,7 @@ export default function PortfolioPage({ state, onOpen, onReset }) {
                     onClick={() => onOpen(stock.id)}
                     aria-label={stock.name + " 상세 보기"}
                   >
-                    <img src={stock.logo} alt="" />
+                    <StockLogo stock={stock} />
                     <div>
                       <h3>{stock.name}</h3>
                       <span>{holding.quantity.toLocaleString()}주 보유</span>

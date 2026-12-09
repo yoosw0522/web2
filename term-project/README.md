@@ -55,6 +55,10 @@ HTML 파일을 직접 더블클릭하는 대신 개발 서버로 실행합니다
 
 ## 코드 구조
 
+종목 로고는 `StockLogo` 공통 컴포넌트로 표시합니다. 기존 로컬 이미지를 우선하고, 추가 종목은 FMP의 공개 이미지 경로에서 미국 티커 또는 국내 종목코드와 시장 접미사(KOSPI: .KS, KOSDAQ: .KQ)로 요청합니다. 별도 인증키나 주가 API 호출을 사용하지 않습니다. 지원하지 않는 시장이나 로고 로딩 실패에는 기본 아이콘을 표시합니다. 이미지는 화면 근처에서 지연 로딩하므로 전체 종목의 이미지를 한꺼번에 요청하지 않습니다. 모든 회사의 로고 제공·최신성은 보장하지 않으며 외부 서비스 상태에 따라 달라질 수 있습니다.
+
+로고 경로 안내: https://site.financialmodelingprep.com/developer/docs/company-image-api
+
 ```text
 src/
   App.jsx                    공통 화면, 페이지 전환, 공유 상태·타이머·저장
@@ -67,6 +71,7 @@ src/
   components/
     Modal.jsx                팝업·ESC·포커스 이동
     StockCard.jsx            종목 카드와 등락률 표시
+    StockLogo.jsx            공통 로고 표시·지연 로딩·실패 시 기본 아이콘
     StockDialog.jsx          종목 상세와 주문 폼
     InvestmentMemo.jsx       종목별 메모 입력·저장·취소·삭제
   stockSearch.js             영문 표시 통일·한글 별칭·통합 검색

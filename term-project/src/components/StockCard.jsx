@@ -1,4 +1,5 @@
 import React from "react";
+import StockLogo from "./StockLogo.jsx";
 import { getChange, priceText, signed } from "../investment.js";
 import { quoteCaption } from "../realQuotes.js";
 
@@ -45,7 +46,7 @@ export default function StockCard({ stock, state, onToggle, onOpen }) {
         aria-label={stock.name + " 상세 보기"}
       >
         <div className="stock-identity">
-          <img src={stock.logo} alt="" />
+          <StockLogo stock={stock} />
           <div>
             <h3>{stock.name}</h3>
             <span className="muted">{stock.ticker}</span>

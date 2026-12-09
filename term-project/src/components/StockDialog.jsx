@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import InvestmentMemo from "./InvestmentMemo.jsx";
+import StockLogo from "./StockLogo.jsx";
 import Modal from "./Modal.jsx";
 import { Change, QuoteStamp } from "./StockCard.jsx";
 import { quoteError } from "../realQuotes.js";
@@ -59,7 +60,7 @@ export default function StockDialog({
       returnFocus={returnFocus}
     >
       <div className="detail-summary">
-        <img src={stock.logo} alt="" />
+        <StockLogo stock={stock} />
         <div>
           <span className="eyebrow">
             {stock.ticker} · {stock.market}

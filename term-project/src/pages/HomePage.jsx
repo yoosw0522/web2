@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import StockLogo from "../components/StockLogo.jsx";
 import { stocks, indices, news } from "../data.js";
 import { getChange, priceText } from "../investment.js";
 import { Change, QuoteStamp } from "../components/StockCard.jsx";
@@ -113,7 +114,7 @@ export default function HomePage({ state, onOpen, onNews }) {
                   aria-label={stock.name + " 상세 보기"}
                 >
                   <div className="floating-heading">
-                    <img src={stock.logo} alt="" />
+                    <StockLogo stock={stock} />
                     <span>{stock.name}</span>
                   </div>
                   <strong className="floating-price">
@@ -208,7 +209,7 @@ export default function HomePage({ state, onOpen, onNews }) {
               onClick={() => onOpen(featured.id)}
               aria-label={featured.name + " 추천 종목 상세 보기"}
             >
-              <img src={featured.logo} alt="" />
+              <StockLogo stock={featured} />
               <div>
                 <span className="eyebrow">
                   {featured.market} · {featured.sector}
