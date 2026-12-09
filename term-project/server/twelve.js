@@ -9,7 +9,8 @@ export function parseUsSearch(payload) {
     const stock = { ...original, id: original?.id || `us-${row.symbol}`, name: original?.name || row.instrument_name,
       ticker: row.symbol, market: "해외", tags: [row.exchange], sector: "미국 주식", country: "미국",
       logo: original?.logo || "images/logos/stock-default.svg", exchange: row.exchange };
-    if (typeof stock.name === "string" && stock.name.length < 160 && typeof stock.exchange === "string") result.set(stock.id, stock);
+    // 검색 결과는 관련도순이다. 뒤의 보조 거래소(IEX)가 첫 상장 거래소를 덮어쓰지 않는다.
+    if (typeof stock.name === "string" && stock.name.length < 160 && typeof stock.exchange === "string" && !result.has(stock.id)) result.set(stock.id, stock);
   }
   return [...result.values()];
 }

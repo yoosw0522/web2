@@ -37,8 +37,9 @@ test("자동 수집 종목 매수·저장·복원·매도 및 계좌 전환", ()
 
 test("미국 검색에서 비미국·비USD·ETF 제외 및 기존 티커 ID 보존", () => {
   const row = { symbol: "AAPL", instrument_name: "Apple", country: "United States", currency: "USD", instrument_type: "Common Stock", exchange: "NASDAQ" };
-  const result = parseUsSearch({ data: [row, { ...row, symbol: "MSFT" }, { ...row, country: "Canada" }, { ...row, instrument_type: "ETF" }] });
+  const result = parseUsSearch({ data: [row, { ...row, symbol: "MSFT" }, { ...row, country: "Canada" }, { ...row, instrument_type: "ETF" }, { ...row, exchange: "IEX" }, { ...row, symbol: "MSFT", exchange: "IEX" }] });
   assert.deepEqual(result.map((stock) => stock.id), ["apple", "us-MSFT"]);
+  assert.deepEqual(result.map((stock) => stock.exchange), ["NASDAQ", "NASDAQ"]);
 });
 
 test("미국 일봉은 뉴욕 당일을 제외하고 완료된 두 날짜로 계산", () => {
