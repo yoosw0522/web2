@@ -1,9 +1,10 @@
 import { stocks, indices } from "./data.js";
+import { normalizeUsStock } from "./stockSearch.js";
 
 export function getStocks(state) {
   const map = new Map(stocks.map((stock) => [stock.id, stock]));
   for (const stock of state.catalog || []) map.set(stock.id, { ...map.get(stock.id), ...stock });
-  return [...map.values()];
+  return [...map.values()].map(normalizeUsStock);
 }
 
 export function validCatalog(catalog) {

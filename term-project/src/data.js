@@ -141,7 +141,7 @@ export const stocks = [
   },
   {
     id: "tesla",
-    name: "테슬라",
+    name: "Tesla",
     ticker: "TSLA",
     price: 379.71,
     change: "2.10%",
@@ -155,7 +155,7 @@ export const stocks = [
   },
   {
     id: "apple",
-    name: "애플",
+    name: "Apple",
     ticker: "AAPL",
     price: 283.78,
     change: "0.68%",
@@ -169,7 +169,7 @@ export const stocks = [
   },
   {
     id: "micron",
-    name: "마이크론",
+    name: "Micron Technology",
     ticker: "MU",
     price: 1132.33,
     change: "6.30%",
@@ -183,7 +183,7 @@ export const stocks = [
   },
   {
     id: "nvidia",
-    name: "엔비디아",
+    name: "NVIDIA",
     ticker: "NVDA",
     price: 192.53,
     change: "1.10%",
@@ -197,7 +197,7 @@ export const stocks = [
   },
   {
     id: "spacex",
-    name: "스페이스엑스",
+    name: "SpaceX",
     ticker: "SpaceX",
     price: 153.23,
     change: "3.50%",

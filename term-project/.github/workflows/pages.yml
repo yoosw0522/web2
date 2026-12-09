@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Collect US stock reference catalog
+        run: npm run catalog:us
       - name: Collect domestic closing prices
         run: npm run quotes:collect
         env:

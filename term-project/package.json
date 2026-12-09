@@ -9,6 +9,7 @@
     "build": "vite build",
     "build:pages": "vite build --mode pages",
     "quotes:collect": "node scripts/collect-prices.js",
+    "catalog:us": "node scripts/collect-us-catalog.js",
     "preview:pages": "vite preview --mode pages --host 127.0.0.1 --port 4173 --strictPort",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "test": "node --test tests/*.test.js"

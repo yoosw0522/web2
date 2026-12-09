@@ -1,4 +1,5 @@
 import { stocks } from "../src/data.js";
+import { normalizeUsStock } from "../src/stockSearch.js";
 
 export function parseUsSearch(payload) {
   if (!Array.isArray(payload?.data)) throw new Error("검색 응답을 확인할 수 없습니다.");
@@ -6,13 +7,23 @@ export function parseUsSearch(payload) {
   for (const row of payload.data) {
     if (row.country !== "United States" || row.currency !== "USD" || row.instrument_type !== "Common Stock" || !/^[A-Z0-9.^-]{1,20}$/.test(row.symbol)) continue;
     const original = stocks.find((stock) => stock.market === "해외" && stock.ticker === row.symbol);
-    const stock = { ...original, id: original?.id || `us-${row.symbol}`, name: original?.name || row.instrument_name,
+    const stock = { ...original, id: original?.id || `us-${row.symbol}`, name: row.instrument_name,
       ticker: row.symbol, market: "해외", tags: [row.exchange], sector: "미국 주식", country: "미국",
       logo: original?.logo || "images/logos/stock-default.svg", exchange: row.exchange };
     // 검색 결과는 관련도순이다. 뒤의 보조 거래소(IEX)가 첫 상장 거래소를 덮어쓰지 않는다.
-    if (typeof stock.name === "string" && stock.name.length < 160 && typeof stock.exchange === "string" && !result.has(stock.id)) result.set(stock.id, stock);
+    if (typeof stock.name === "string" && stock.name.trim().length > 0 && stock.name.length < 160 && typeof stock.exchange === "string" && stock.exchange.length > 0 && !result.has(stock.id)) result.set(stock.id, stock);
   }
-  return [...result.values()];
+  return [...result.values()].map(normalizeUsStock);
+}
+
+export function parseUsCatalog(payload) {
+  if (!Array.isArray(payload?.data) || payload.status === "error") throw new Error("미국 종목 목록을 확인할 수 없습니다.");
+  // 같은 티커가 여러 거래소에 나오면 주 상장 거래소를 먼저 선택한다.
+  const priority = { NASDAQ: 0, NYSE: 0, CBOE: 1, IEX: 2, OTC: 3 };
+  const rows = [...payload.data].sort((a, b) => (priority[a.exchange] ?? 4) - (priority[b.exchange] ?? 4));
+  const catalog = parseUsSearch({ data: rows.map(row => ({ ...row, instrument_name: row.name, instrument_type: row.type })) });
+  if (!catalog.length) throw new Error("미국 종목 목록이 비어 있습니다.");
+  return catalog.sort((a, b) => a.ticker.localeCompare(b.ticker, "en"));
 }
 
 export function parseUsClose(payload, symbol, now = Date.now()) {
@@ -31,16 +42,18 @@ export function parseUsClose(payload, symbol, now = Date.now()) {
 export function createUsApi(apiKey, fetchImpl = fetch) {
   const cache = new Map();
   const calls = [];
-  async function request(path, params) {
-    if (!apiKey?.trim()) throw new Error("미국 종목 검색을 연결하려면 Twelve Data API 키를 설정해 주세요.");
+  let catalogRequest = null;
+  async function request(path, params, ttl = 300000) {
+    const referenceOnly = path === "/stocks";
+    if (!referenceOnly && !apiKey?.trim()) throw new Error("미국 종가를 조회하려면 Twelve Data API 키를 설정해 주세요.");
     const cacheKey = path + JSON.stringify(params);
     const saved = cache.get(cacheKey);
-    if (saved && Date.now() - saved.time < 300000) return saved.data;
+    if (saved && Date.now() - saved.time < ttl) return saved.data;
     while (calls.length && calls[0] < Date.now() - 60000) calls.shift();
     if (calls.length >= 7) throw new Error("조회 한도 보호를 위해 잠시 쉬고 있습니다. 1분 뒤 다시 시도해 주세요.");
     calls.push(Date.now());
     const url = new URL(path, "https://api.twelvedata.com");
-    url.search = new URLSearchParams({ ...params, apikey: apiKey.trim() });
+    url.search = new URLSearchParams(referenceOnly ? params : { ...params, apikey: apiKey.trim() });
     let payload;
     try {
       const response = await fetchImpl(url, { signal: AbortSignal.timeout(12000), redirect: "error" });
@@ -53,6 +66,11 @@ export function createUsApi(apiKey, fetchImpl = fetch) {
     return payload;
   }
   return {
+    async catalog() {
+      if (!catalogRequest) catalogRequest = request("/stocks", { country: "United States", type: "Common Stock" }, 86400000)
+        .then(parseUsCatalog).finally(() => { catalogRequest = null; });
+      return catalogRequest;
+    },
     async search(keyword) {
       if (typeof keyword !== "string" || keyword.trim().length < 1 || keyword.length > 80) throw new Error("영문 종목명이나 티커를 1~80자로 입력해 주세요.");
       return parseUsSearch(await request("/symbol_search", { symbol: keyword.trim(), outputsize: "120" }));
@@ -69,12 +87,12 @@ export function usPlugin(apiKey) {
   function install(server) {
     server.middlewares.use(async (req, res, next) => {
       const url = new URL(req.url, "http://localhost");
-      if (!["/api/us/search", "/api/us/quote"].includes(url.pathname)) return next();
+      if (!["/api/us/catalog", "/api/us/search", "/api/us/quote"].includes(url.pathname)) return next();
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.setHeader("Cache-Control", "no-store");
       if (req.method !== "GET") { res.statusCode = 405; res.end(JSON.stringify({ error: "GET only" })); return; }
       try {
-        const result = url.pathname.endsWith("search") ? { catalog: await api.search(url.searchParams.get("q")) } : { quote: await api.quote(url.searchParams.get("symbol"), url.searchParams.get("exchange")) };
+        const result = url.pathname.endsWith("catalog") ? { catalog: await api.catalog() } : url.pathname.endsWith("search") ? { catalog: await api.search(url.searchParams.get("q")) } : { quote: await api.quote(url.searchParams.get("symbol"), url.searchParams.get("exchange")) };
         res.end(JSON.stringify(result));
       } catch (error) { res.statusCode = 503; res.end(JSON.stringify({ error: error.message })); }
     });

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { getStocks } from "../catalog.js";
 import StockCard from "../components/StockCard.jsx";
 import { getChange } from "../investment.js";
-import UsSearch from "../components/UsSearch.jsx";
+import { matchesStock } from "../stockSearch.js";
 
 export default function StocksPage({
   state,
@@ -10,7 +10,8 @@ export default function StocksPage({
   onFilters,
   onOpen,
   onToggle,
-  onUsImport,
+  usCatalog,
+  onCatalogRetry,
   notes,
 }) {
   const stocks = getStocks(state);
@@ -24,12 +25,8 @@ export default function StocksPage({
   const [visibleCount, setVisibleCount] = useState(24);
   useEffect(() => setVisibleCount(24), [filters.keyword, filters.market, filters.liked, filters.noted, filters.sort]);
   const keyword = filters.keyword.trim().toLowerCase();
-  const showUsSearch = state.priceMode === "real" && (filters.market === "해외" || (filters.market === "전체" && /^[a-z]/i.test(keyword)));
   const filtered = stocks.filter((stock) => {
-    const matchesText = [stock.name, stock.ticker, stock.sector, ...stock.tags]
-      .join(" ")
-      .toLowerCase()
-      .includes(keyword);
+    const matchesText = matchesStock(stock, keyword);
     return (
       matchesText &&
       (filters.market === "전체" || stock.market === filters.market) &&
@@ -74,11 +71,10 @@ export default function StocksPage({
           <input
             id="stock-search"
             type="search"
-            form={showUsSearch ? "us-search-form" : undefined}
             maxLength={80}
             value={filters.keyword}
             onChange={(event) => change("keyword", event.target.value)}
-            placeholder="종목명 · 종목코드 · 티커로 검색"
+            placeholder="종목명 · 티커 검색 (예: 애플, Apple, AAPL)"
           />
           {filters.keyword && (
             <button
@@ -119,9 +115,12 @@ export default function StocksPage({
           </label>
         </div>
       </div>
-      {showUsSearch && <UsSearch keyword={filters.keyword} onImport={onUsImport} />}
-      {filters.market === "전체" && !showUsSearch && <p className="help">미국 종목을 더 찾으려면 ‘해외’를 선택하거나 영문 기업명·티커를 입력해 주세요.</p>}
-      {filters.market === "해외" && state.priceMode !== "real" && <p className="notice-box">연습 가격에는 기본 해외 5종목과 이전에 조회한 종목이 표시됩니다. 새로운 미국 종목은 상단 가격 기준을 ‘실제 종가’로 바꾼 뒤 검색해 주세요.</p>}
+      {filters.market !== "국내" && <div className="catalog-notice">
+        <p className="help" role="status">{usCatalog.loading ? "미국 전체 종목 목록을 불러오는 중…" : usCatalog.error || `미국 API 제공 보통주 ${usCatalog.count.toLocaleString()}종목을 불러왔습니다. 목록은 24개씩 표시합니다.`}</p>
+        {usCatalog.error && <button className="small-button" onClick={onCatalogRetry} disabled={usCatalog.loading}>미국 목록 다시 불러오기</button>}
+        <p className="help">해외 표시는 영문명으로 통일했습니다. 영문명·티커와 등록된 한글 별칭(애플·테슬라·마이크로소프트 등)으로 바로 검색됩니다. 한글 검색 결과가 없으면 영문명이나 티커를 사용해 주세요.</p>
+        <p className="help">{import.meta.env.MODE === "pages" ? "배포본은 수집된 미국 종목 목록을 사용합니다. 미국 종가 조회는 로컬 실행에서 지원합니다." : state.priceMode === "real" ? "미국 가격은 상세 화면을 열 때 조회합니다. 전체 종목의 가격을 한꺼번에 요청하지 않습니다." : "연습 가격이 없는 미국 종목은 —로 표시합니다. 실제 종가 모드에서 상세를 열면 가격을 조회합니다."}</p>
+      </div>}
       <div className="view-controls segmented" aria-label="종목 보기 방식">
         {[['card', '카드 보기'], ['list', '목록 보기']].map(([value, label]) => <button key={value} aria-pressed={view === value} className={view === value ? 'selected' : ''} onClick={() => setView(value)}>{label}</button>)}
       </div>

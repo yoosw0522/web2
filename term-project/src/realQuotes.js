@@ -15,6 +15,7 @@ export function mergeQuotes(state, payload) {
     if (quotes[item.id] === undefined) quotes[item.id] = null;
     if (bases[item.id] === undefined) bases[item.id] = null;
     if (payload?.partial && !row) continue;
+    if (payload && !row && item.market === "해외" && item.exchange && !quoteInfo[item.id]?.priceDate) continue;
     if (row?.provider === "yahoo" && quoteInfo[item.id]?.provider === "twelvedata") continue;
     if (payload && !row && quoteInfo[item.id]?.provider === "twelvedata" && payload.delivery !== "snapshot") continue;
     if (row?.unsupported && !state.holdings[item.id]) {
@@ -82,6 +83,7 @@ export function quoteError(state, id, now = Date.now()) {
 export function quoteCaption(state, id) {
   if (state.priceMode !== "real") return "연습용 가격";
   const info = state.quoteInfo?.[id];
+  if (!info?.priceDate && (id.startsWith("us-") || state.catalog?.some(stock => stock.id === id && stock.exchange))) return "상세에서 종가 조회";
   const error = quoteError(state, id);
   if (!info?.priceDate) return error || "조회 중";
   return `${info.priceDate} 종가${error ? " · 이전 조회값" : ""}`;

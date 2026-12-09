@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { getStocks, stateForStorage, switchAccount } from "./catalog.js";
+import { getStocks, stateForStorage, switchAccount, validCatalog } from "./catalog.js";
 import {
   advancePrices,
   applyTrade,
@@ -89,6 +89,8 @@ export default function App() {
   const [refreshCount, setRefreshCount] = useState(0);
   const [loadingQuotes, setLoadingQuotes] = useState(false);
   const [quoteNotice, setQuoteNotice] = useState("");
+  const [usCatalog, setUsCatalog] = useState({ loading: true, count: 0, error: "" });
+  const [catalogRetry, setCatalogRetry] = useState(0);
   const isReal = state.priceMode === "real";
   const main = useRef(null);
   const dialogTrigger = useRef(null);
@@ -100,6 +102,25 @@ export default function App() {
     latest.current = typeof next === "function" ? next(latest.current) : next;
     setState(latest.current);
   }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setUsCatalog(current => ({ ...current, loading: true, error: "" }));
+    async function loadCatalog() {
+      try {
+        const response = await fetch(pagesMode ? "./us-stocks.json" : "./api/us/catalog", { signal: controller.signal });
+        const payload = await response.json();
+        if (!response.ok || !validCatalog(payload.catalog) || !payload.catalog.length) throw new Error();
+        if (controller.signal.aborted) return;
+        updateState(current => mergeQuotes(current, { partial: true, catalog: payload.catalog }));
+        setUsCatalog({ loading: false, count: payload.catalog.length, error: "" });
+      } catch {
+        if (!controller.signal.aborted) setUsCatalog({ loading: false, count: 0, error: "미국 전체 목록을 불러오지 못했습니다. 현재는 기본·저장했거나 이미 불러온 종목만 표시합니다." });
+      }
+    }
+    loadCatalog();
+    return () => controller.abort();
+  }, [catalogRetry]);
 
   useEffect(() => {
     function navigate() {
@@ -239,11 +260,6 @@ export default function App() {
         if (latest.current.priceMode === "real") updateState((current) => mergeQuotes(current, { partial: true, quotes: { [id]: { error: "미국 종가를 다시 조회하지 못했습니다." } } }));
       });
     }
-  }
-  function importUs(stock, quote) {
-    if (latest.current.priceMode !== "real") return;
-    updateState((current) => mergeQuotes(current, { partial: true, catalog: [stock], quotes: { [stock.id]: quote } }));
-    showDialog({ type: "stock", id: stock.id, side: "buy" });
   }
   function trade(id, side, quantity) {
     const result = applyTrade(latest.current, id, side, quantity);
@@ -431,7 +447,8 @@ export default function App() {
               onFilters={setFilters}
               onOpen={openStock}
               onToggle={toggleFavorite}
-              onUsImport={importUs}
+              usCatalog={usCatalog}
+              onCatalogRetry={() => setCatalogRetry(value => value + 1)}
               notes={notes}
             />
           )}

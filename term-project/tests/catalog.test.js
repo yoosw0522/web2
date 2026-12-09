@@ -2,8 +2,52 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createInitialState, applyTrade, isValidState, loadSaved } from "../src/investment.js";
 import { mergeQuotes } from "../src/realQuotes.js";
-import { stateForStorage, switchAccount } from "../src/catalog.js";
-import { createUsApi, parseUsClose, parseUsSearch } from "../server/twelve.js";
+import { getStocks, stateForStorage, switchAccount, validCatalog } from "../src/catalog.js";
+import { createUsApi, parseUsClose, parseUsSearch, parseUsCatalog } from "../server/twelve.js";
+import { matchesStock } from "../src/stockSearch.js";
+import { readFileSync } from "node:fs";
+
+test("미국 전체 목록은 보통주만 받고 주 거래소 우선, 한영 검색은 같은 ID", () => {
+  const row = { symbol: "AAPL", name: "Apple Inc.", country: "United States", currency: "USD", type: "Common Stock", exchange: "NASDAQ" };
+  const list = parseUsCatalog({ data: [{ ...row, exchange: "IEX" }, row, { ...row, type: "ETF" }, { ...row, symbol: "MSFT", name: "Microsoft Corporation" }] });
+  assert.equal(list.length, 2);
+  assert.equal(list[0].exchange, "NASDAQ");
+  for (const query of ["애플", "Apple", "aapl"]) assert.equal(list.filter(stock => matchesStock(stock, query))[0].id, "apple");
+  for (const query of ["마이크로 소프트", "Microsoft", "msft"]) assert.equal(list.filter(stock => matchesStock(stock, query))[0].id, "us-MSFT");
+  const legacy = getStocks({ catalog: [{ ...list[0], name: "애플" }] }) .find(stock => stock.id === "apple");
+  assert.equal(legacy.name, "Apple");
+  assert.equal(matchesStock(legacy, "애플"), true);
+});
+
+test("실제 미국 전체 목록과 국내 목록을 함께 보관해도 검증·관심 저장 복원 가능", () => {
+  const us = JSON.parse(readFileSync(new URL("../public/us-stocks.json", import.meta.url))).catalog;
+  const kr = JSON.parse(readFileSync(new URL("../public/prices.json", import.meta.url))).catalog;
+  assert.ok(us.length > 1000);
+  assert.ok(validCatalog(us));
+  let state = mergeQuotes(createInitialState("real"), { partial: true, catalog: [...us, ...kr] });
+  assert.ok(validCatalog(state.catalog));
+  const msft = us.find(stock => stock.ticker === "MSFT");
+  state.favorites = [msft.id];
+  const saved = stateForStorage(state);
+  assert.ok(saved.catalog.length < 30);
+  assert.ok(isValidState(saved));
+  const restored = loadSaved({ getItem: () => JSON.stringify(saved) }, "real");
+  assert.equal(restored.notice, "");
+  assert.equal(matchesStock(getStocks(restored.state).find(stock => stock.id === msft.id), "마이크로소프트"), true);
+});
+
+test("전체 목록 중복 요청은 합치고 재호출은 캐시 사용, 인증키는 전송하지 않음", async () => {
+  let calls = 0;
+  const api = createUsApi("", async url => {
+    calls++;
+    assert.equal(url.pathname, "/stocks");
+    assert.equal(url.searchParams.has("apikey"), false);
+    return { ok: true, json: async () => ({ data: [{ symbol: "MSFT", name: "Microsoft", country: "United States", currency: "USD", type: "Common Stock", exchange: "NASDAQ" }] }) };
+  });
+  await Promise.all([api.catalog(), api.catalog()]);
+  await api.catalog();
+  assert.equal(calls, 1);
+});
 
 test("메모만 작성한 자동 검색 종목도 저장·복원하고 무관한 전체 목록은 제외", () => {
   const stock = { id: "us-MSFT", ticker: "MSFT", name: "Microsoft", market: "해외", tags: ["NASDAQ"], exchange: "NASDAQ" };
