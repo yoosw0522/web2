@@ -24,6 +24,7 @@ export default function StocksPage({
   const [visibleCount, setVisibleCount] = useState(24);
   useEffect(() => setVisibleCount(24), [filters.keyword, filters.market, filters.liked, filters.noted, filters.sort]);
   const keyword = filters.keyword.trim().toLowerCase();
+  const showUsSearch = state.priceMode === "real" && (filters.market === "해외" || (filters.market === "전체" && /^[a-z]/i.test(keyword)));
   const filtered = stocks.filter((stock) => {
     const matchesText = [stock.name, stock.ticker, stock.sector, ...stock.tags]
       .join(" ")
@@ -73,6 +74,8 @@ export default function StocksPage({
           <input
             id="stock-search"
             type="search"
+            form={showUsSearch ? "us-search-form" : undefined}
+            maxLength={80}
             value={filters.keyword}
             onChange={(event) => change("keyword", event.target.value)}
             placeholder="종목명 · 종목코드 · 티커로 검색"
@@ -116,12 +119,15 @@ export default function StocksPage({
           </label>
         </div>
       </div>
+      {showUsSearch && <UsSearch keyword={filters.keyword} onImport={onUsImport} />}
+      {filters.market === "전체" && !showUsSearch && <p className="help">미국 종목을 더 찾으려면 ‘해외’를 선택하거나 영문 기업명·티커를 입력해 주세요.</p>}
+      {filters.market === "해외" && state.priceMode !== "real" && <p className="notice-box">연습 가격에는 기본 해외 5종목과 이전에 조회한 종목이 표시됩니다. 새로운 미국 종목은 상단 가격 기준을 ‘실제 종가’로 바꾼 뒤 검색해 주세요.</p>}
       <div className="view-controls segmented" aria-label="종목 보기 방식">
         {[['card', '카드 보기'], ['list', '목록 보기']].map(([value, label]) => <button key={value} aria-pressed={view === value} className={view === value ? 'selected' : ''} onClick={() => setView(value)}>{label}</button>)}
       </div>
       <div className="results-bar">
         <p aria-live="polite">
-          총 <b>{filtered.length}</b>개 종목{" "}
+          현재 목록 <b>{filtered.length}</b>개 종목{" "}
           <span className="muted">
             ·{" "}
             {state.priceMode === "real"
@@ -142,7 +148,6 @@ export default function StocksPage({
           </select>
         </label>
       </div>
-      {filters.market === "해외" && state.priceMode === "real" && <UsSearch onImport={onUsImport} />}
       {filtered.length ? (
         <>
         <div className={view === "list" ? "stocks-grid stocks-list" : "stocks-grid"}>

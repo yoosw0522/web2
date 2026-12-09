@@ -63,3 +63,26 @@ test("미국 키 누락 안내, 캐시 중복 호출 방지 및 오류에서 키
   assert.equal(count, 1);
   await assert.rejects(createUsApi("private-key", async () => { throw new Error("private-key"); }).search("MSFT"), (error) => !error.message.includes("private-key"));
 });
+
+test("한 글자 미국 티커를 허용하고 공백 검색은 호출하지 않음", async () => {
+  const symbols = [];
+  const api = createUsApi("test-only", async (url) => {
+    symbols.push(url.searchParams.get("symbol"));
+    return { ok: true, json: async () => ({ data: [] }) };
+  });
+  await api.search(" T ");
+  await assert.rejects(api.search("   "), /1~80/);
+  await assert.rejects(api.search("A".repeat(81)), /1~80/);
+  assert.deepEqual(symbols, ["T"]);
+});
+
+test("국내 전체 시세 갱신 중 미국 공식 종가와 메모 종목 정보 유지", () => {
+  const stock = { id: "us-MSFT", ticker: "MSFT", name: "Microsoft", market: "해외", tags: ["NASDAQ"], exchange: "NASDAQ" };
+  const now = new Date().toISOString();
+  const quote = { price: 400, previousClose: 390, fetchedAt: now, priceDate: now.slice(0, 10), provider: "twelvedata" };
+  let state = mergeQuotes(createInitialState("real"), { partial: true, catalog: [stock], quotes: { [stock.id]: quote } });
+  state = mergeQuotes(state, { checkedAt: now, quotes: {} });
+  assert.equal(state.quotes[stock.id], 400);
+  assert.equal(state.quoteInfo[stock.id].error, null);
+  assert.equal(stateForStorage(state, [stock.id]).catalog[0].id, stock.id);
+});

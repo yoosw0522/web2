@@ -54,7 +54,7 @@ export function createUsApi(apiKey, fetchImpl = fetch) {
   }
   return {
     async search(keyword) {
-      if (typeof keyword !== "string" || keyword.trim().length < 2 || keyword.length > 80) throw new Error("영문 종목명이나 티커를 2자 이상 입력해 주세요.");
+      if (typeof keyword !== "string" || keyword.trim().length < 1 || keyword.length > 80) throw new Error("영문 종목명이나 티커를 1~80자로 입력해 주세요.");
       return parseUsSearch(await request("/symbol_search", { symbol: keyword.trim(), outputsize: "120" }));
     },
     async quote(symbol, exchange) {

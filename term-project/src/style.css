@@ -2222,14 +2222,14 @@ input[type="search"]::-webkit-search-cancel-button {
 .stocks-list { grid-template-columns: 1fr; }
 .stocks-list .stock-card { display: flex; align-items: center; gap: 24px; padding: 20px 24px; }
 .stocks-list .stock-card-top { margin: 0; min-width: 130px; gap: 16px; }
-.stocks-list .stock-detail-button { display: grid; grid-template-columns: minmax(170px,1fr) minmax(170px,1fr) 140px; align-items: center; gap: 18px; width: 100%; }
+.stocks-list .stock-detail-button { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 140px; align-items: center; gap: 18px; width: 100%; min-width: 0; overflow-wrap: anywhere; }
 .stocks-list .stock-identity, .stocks-list .stock-price-row { margin: 0; }
 .stocks-list .tags, .stocks-list .card-hint { display: none; }
 .investment-memo { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 20px; }
 .investment-memo textarea { width: 100%; resize: vertical; min-height: 95px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); color: inherit; font: inherit; }
 .memo-actions { display: flex; gap: 10px; }
 .memo-actions button:disabled { opacity: .45; cursor: not-allowed; }
-@media(max-width: 720px) {
+@media(max-width: 900px) {
   .stocks-list .stock-card { display: block; }
   .stocks-list .stock-card-top { margin-bottom: 12px; }
   .stocks-list .stock-detail-button { grid-template-columns: 1fr; gap: 10px; }

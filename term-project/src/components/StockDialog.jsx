@@ -23,7 +23,7 @@ export default function StockDialog({
   const price = state.quotes[stock.id];
   const held = state.holdings[stock.id]?.quantity || 0;
   const unavailable = quoteError(state, stock.id);
-  const maximum = unavailable
+  const maximum = unavailable || !Number.isSafeInteger(price) || price <= 0
     ? 0
     : side === "buy"
       ? Math.floor(state.cash / price)
@@ -32,7 +32,7 @@ export default function StockDialog({
   const validNumber =
     Number.isFinite(price) &&
     price > 0 &&
-    /^\d+$/.test(quantity) &&
+    /^\d+$/.test(quantity.trim()) &&
     Number.isSafeInteger(count) &&
     count > 0 &&
     Number.isSafeInteger(count * price);
